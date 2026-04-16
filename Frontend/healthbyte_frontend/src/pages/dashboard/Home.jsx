@@ -1,22 +1,39 @@
 import ProductCard from "../../components/ProductCard";
-import { products } from "../../assets/data";
 import { useState, useEffect } from "react";
+import axios from "axios"; 
 
 export default function Home() {
 
+  const [products, setProducts] = useState([]); 
   const [search, setSearch] = useState("");
-  const [filteredProducts, setFilteredProducts] = useState(products);
+  const [filteredProducts, setFilteredProducts] = useState([]);
 
-  // 🔥 LIVE SEARCH (auto filter while typing)
+  
+
+  // 🚀 FETCH FROM BACKEND
   useEffect(() => {
-    const result = products.filter((p) =>
-      p.product_id.toLowerCase().includes(search.toLowerCase()) ||
-      p.product_name.toLowerCase().includes(search.toLowerCase()) ||
-      p.product_brand.toLowerCase().includes(search.toLowerCase())
-    );
+    axios
+      .get("http://localhost:5000/api/products")
+      .then((res) => {
+        setProducts(res.data);
+        setFilteredProducts(res.data); // initial load
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, []);
 
-    setFilteredProducts(result);
-  }, [search]);
+  // 🔍 SEARCH FILTER
+ useEffect(() => {
+  const result = products.filter((p) =>
+    (p.product_id || "").toLowerCase().includes(search.toLowerCase()) ||
+    (p.product_name || "").toLowerCase().includes(search.toLowerCase()) ||
+    (p.product_brand || "").toLowerCase().includes(search.toLowerCase())
+  );
+
+  setFilteredProducts(result);
+}, [search, products]);
+
 
   return (
     <>
@@ -39,7 +56,7 @@ export default function Home() {
           ))
         ) : (
           <div className="w-full text-center text-red-500 text-lg">
-            No Product Found 🚫
+            No Product Found 
           </div>
         )}
 

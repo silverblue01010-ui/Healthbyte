@@ -1,13 +1,22 @@
-const express=require('express')
-const app=express()
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import connectDB from "./config/db.js";
+import productRoutes from "./routes/productRoutes.js";
+import userRoutes from "./routes/authRoutes.js"
 
+dotenv.config();
+connectDB();
 
+const app = express();
 
-app.get('/',(req,resp)=>{
-    resp.send("server is running")
-})
+app.use(cors());
+app.use(express.json());
 
-app.listen(3000,(err)=>{
-    console.log("server is started");
-    
-})
+// routes
+app.use("/api/products", productRoutes);
+app.use("/api/user",userRoutes)
+
+app.listen(5000, () => {
+  console.log("Server running on port 5000");
+});

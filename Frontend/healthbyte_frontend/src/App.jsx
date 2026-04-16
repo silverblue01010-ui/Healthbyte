@@ -2,6 +2,9 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import DashboardLayout from "./layouts/DashboardLayout";
+import UserDashboard from "./pages/userdashboard/pages/UserDashboard";
+import UserProtectedRoute from "./routesmidddlewares/UserProtectedRoute";
+import AdminProtectedRoutes from "./routesmidddlewares/AdminProtectedRoutes";
 
 // 🔐 Protected Route
 function ProtectedRoute({ children }) {
@@ -32,13 +35,19 @@ function App() {
             </div>
           }
         />
+        <Route path="/userdashboard" element={
+          <UserProtectedRoute><UserDashboard/></UserProtectedRoute>
+          
+          
+          }/>
 
         {/* Protected Dashboard (NESTED ROUTES) */}
         <Route
           path="/dashboard/*"
           element={
+            <AdminProtectedRoutes><DashboardLayout /></AdminProtectedRoutes>
            
-              <DashboardLayout />
+              
            
           }
         />

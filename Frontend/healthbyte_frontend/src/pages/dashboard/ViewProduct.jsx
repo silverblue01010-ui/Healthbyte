@@ -37,7 +37,19 @@ export default function ViewProduct() {
           <p><span className="text-green-700 font-semibold">Brand :</span> {state.product_brand}</p>
           <p><span className="text-green-700 font-semibold">Net qty :</span> {state.net_quantity}</p>
           <p><span className="text-green-700 font-semibold">Barcode :</span> {state.barcode}</p>
+          <p><span className="text-green-700 font-semibold">Product id :</span> {state.product_id}</p>
           <p><span className="text-green-700 font-semibold">Health score :</span> {state.health_score}</p>
+         <p>
+  <span className="text-green-700 font-semibold">Image Url :</span>{" "}
+  <a
+    href={"https://ik.imagekit.io/exsg6lvmx" + state.image_url}
+    target="_blank"
+    
+    className="text-blue-600 underline"
+  >
+    {state.image_url}
+  </a>
+</p>
         </div>
 
         {/* INGREDIENTS */}
