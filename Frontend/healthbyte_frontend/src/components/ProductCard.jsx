@@ -19,6 +19,7 @@ export default function ProductCard({ product }) {
       <div className="bg-green-100 p-3">
         <h2 className="font-bold">{product.product_name}</h2>
         <p className="text-sm">{product.product_brand}</p>
+        <p className=""><b>₹ {product.price}</b></p>
 
         {/* BUTTON */}
         <button

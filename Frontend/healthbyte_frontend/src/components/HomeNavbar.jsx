@@ -22,7 +22,7 @@ export default function HomeNavbar() {
     <div className="fixed top-0 mb-1 left-0 w-full z-50 bg-green-600 px-6 py-3 flex justify-between items-center shadow-md">
 
       {/* Logo */}
-      <div className="bg-white px-5 py-2 rounded-xl shadow">
+      <div onClick={()=>{ navigate('/dashboard')}} className="bg-white px-5 py-2 rounded-xl shadow cursor-pointer">
         <h1 className="text-lg font-bold text-green-700">
           Health<span className="text-blue-600">Byte</span>
         </h1>

@@ -1,7 +1,7 @@
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = "bkasdasd4155adsas4d56a4sda";
+
 
 export const register = async (req, res) => {
   try {
@@ -48,15 +48,17 @@ export const login = async (req, res) => {
 
     const token = jwt.sign(
       { id: user._id, role: user.role },
-      JWT_SECRET,
+      process.env.JWT_SECRET,
       { expiresIn: "1h" }
     );
 
     res.json({
       token,
       user: {
+        
         id: user._id,
         role: user.role,
+        phone:user.phone,
         username: user.username
       }
     });

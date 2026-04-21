@@ -39,6 +39,7 @@ export default function ViewProduct() {
           <p><span className="text-green-700 font-semibold">Barcode :</span> {state.barcode}</p>
           <p><span className="text-green-700 font-semibold">Product id :</span> {state.product_id}</p>
           <p><span className="text-green-700 font-semibold">Health score :</span> {state.health_score}</p>
+          <p><span className="text-green-700 font-semibold">product price :</span> <b>₹{state.price}</b> </p>
          <p>
   <span className="text-green-700 font-semibold">Image Url :</span>{" "}
   <a

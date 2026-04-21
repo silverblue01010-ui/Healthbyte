@@ -3,54 +3,78 @@ import React from "react";
 /* ─────────────────────────────────────────
    INVENTORY PANEL
 ───────────────────────────────────────── */
-const INVENTORY_ITEMS = [
-  { name: "Oats",     qty: "500g",  status: "good",     expiry: "Jun 2025" },
-  { name: "Almonds",  qty: "200g",  status: "good",      expiry: "Dec 2025" },
-  { name: "Milk",     qty: "1L",    status: "low",       expiry: "Apr 18"   },
-  { name: "Spinach",  qty: "150g",  status: "expiring",  expiry: "Apr 14"   },
-  { name: "Eggs",     qty: "6 pcs", status: "good",      expiry: "Apr 20"   },
-  { name: "Bananas",  qty: "3 pcs", status: "low",       expiry: "Apr 15"   },
-];
+// const INVENTORY_ITEMS = [
+//   { name: "Oats",     qty: "500g",  status: "good",     expiry: "Jun 2025" },
+//   { name: "Almonds",  qty: "200g",  status: "good",      expiry: "Dec 2025" },
+//   { name: "Milk",     qty: "1L",    status: "low",       expiry: "Apr 18"   },
+//   { name: "Spinach",  qty: "150g",  status: "expiring",  expiry: "Apr 14"   },
+//   { name: "Eggs",     qty: "6 pcs", status: "good",      expiry: "Apr 20"   },
+//   { name: "Bananas",  qty: "3 pcs", status: "low",       expiry: "Apr 15"   },
+// ];
 
-const statusStyles = {
-  good:     { border: "border-l-green-500",  badge: "bg-green-100 text-green-800",  label: " Good"     },
-  low:      { border: "border-l-yellow-400", badge: "bg-yellow-100 text-yellow-800",label: " Low"      },
-  expiring: { border: "border-l-red-500",    badge: "bg-red-100 text-red-700",      label: " Expiring" },
+// const statusStyles = {
+//   good:     { border: "border-l-green-500",  badge: "bg-green-100 text-green-800",  label: " Good"     },
+//   low:      { border: "border-l-yellow-400", badge: "bg-yellow-100 text-yellow-800",label: " Low"      },
+//   expiring: { border: "border-l-red-500",    badge: "bg-red-100 text-red-700",      label: " Expiring" },
+// };
+
+const InventoryPanel = ({ orders = [] }) => {
+
+  const safeOrders = Array.isArray(orders) ? orders : [];
+
+  const allProducts = safeOrders.flatMap(order =>
+    Array.isArray(order.products) ? order.products : []
+  );
+
+  if (allProducts.length === 0) {
+    return <div className="text-center text-gray-500">No products found</div>;
+  }
+
+
+
+
+
+
+  const totalAmount = allProducts.reduce((sum, item) => {
+  return sum + (item.price * item.quantity);
+}, 0);
+
+  return (
+<div >
+  <div className="bg-gray-50 border-2 flex justify-center border-green-600 shadow-2xl  h-10 rounded-3xl  w-full mb-3"><h1 className="h-10  font-medium font-sans text-green-600 text-2xl ">Total Amount : ₹ {totalAmount} </h1></div>
+  
+    <div className="grid grid-cols-2 gap-4">
+      {allProducts.map((item, i) => (
+        <div key={i} className="bg-white p-4 rounded-xl shadow">
+          
+          <img
+            src={item.image_url}
+            alt={item.product_name}
+            className="w-full h-32 object-contain"
+          />
+
+          <h3 className="font-bold text-gray-800">
+            {item.product_name}
+          </h3>
+
+          <p className="text-sm text-gray-500">
+            {item.product_brand}
+          </p>
+
+          <p className="text-sm mt-2">
+            Qty: {item.quantity}
+          </p>
+
+          <p className="font-bold text-green-700">
+            ₹{item.price}
+          </p>
+
+        </div>
+      ))}
+    </div>
+    </div>
+  );
 };
-
-const InventoryPanel = () => (
-  <div>
-    <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
-      <h2 className="text-2xl font-extrabold text-green-900">My Inventory</h2>
-      <button className="bg-linear-to-r from-green-600 to-green-800 text-white text-sm font-bold px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">
-        + Add Item
-      </button>
-    </div>
-
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-      {INVENTORY_ITEMS.map((item, i) => {
-        const s = statusStyles[item.status];
-        return (
-          <div
-            key={i}
-            className={`bg-white rounded-2xl p-4 border-l-4 ${s.border} shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col gap-2`}
-          >
-            <span className="text-3xl">{item.icon}</span>
-            <div className="flex flex-col gap-0.5">
-              <span className="font-bold text-gray-800">{item.name}</span>
-              <span className="text-sm text-gray-500">{item.qty}</span>
-              <span className="text-xs text-gray-400">Exp: {item.expiry}</span>
-            </div>
-            <span className={`text-xs font-bold px-3 py-1 rounded-full self-start ${s.badge}`}>
-              {s.label}
-            </span>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-);
-
 /* ─────────────────────────────────────────
    HEALTH NEWS PANEL
 ───────────────────────────────────────── */
@@ -84,6 +108,7 @@ const NewsPanel = () => (
           key={i}
           className="bg-white rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:translate-x-1 transition-transform"
         >
+
           <span className={`${n.color} text-white text-xs font-bold px-3 py-1 rounded-md whitespace-nowrap mt-0.5 shrink-0`}>
             {n.tag}
           </span>
@@ -201,12 +226,30 @@ const PANELS = {
   comparison: <ComparisonPanel />,
 };
 
-const MainContent = ({ activeTab = "inventory" }) => (
-  <main className="flex-1 bg-green-50 min-h-[calc(100vh-108px)] p-7">
-    <div className="max-w-5xl mx-auto animate-[fadeIn_0.3s_ease]">
-      {PANELS[activeTab] ?? PANELS["inventory"]}
-    </div>
-  </main>
-);
+const MainContent = ({ activeTab = "inventory", orders = [], productsMap = {} }) => {
+
+  const renderPanel = () => {
+    switch (activeTab) {
+      case "inventory":
+        return <InventoryPanel orders={orders} productsMap={productsMap} />;
+      case "news":
+        return <NewsPanel />;
+      case "recipe":
+        return <RecipePanel />;
+      case "comparison":
+        return <ComparisonPanel />;
+      default:
+        return <InventoryPanel orders={orders} productsMap={productsMap} />;
+    }
+  };
+
+  return (
+    <main className="flex-1 bg-green-50 min-h-[calc(100vh-108px)] p-7">
+      <div className="max-w-5xl mx-auto animate-[fadeIn_0.3s_ease]">
+        {renderPanel()}
+      </div>
+    </main>
+  );
+};
 
 export default MainContent;
