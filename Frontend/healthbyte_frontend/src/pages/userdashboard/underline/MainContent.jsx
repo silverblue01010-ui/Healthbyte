@@ -260,12 +260,11 @@ const NewsPanel = () => {
 
 const VEG_FALLBACKS = [
   "lentils", "potato", "rice", "tomato", "onion",
-  "spinach", "chickpeas", "paneer", "garlic", "ginger"
+  "spinach", "chickpeas", "paneer", "garlic", "ginger","aloo"
 ];
 
 const NON_VEG_FALLBACKS = [
-  "chicken", "egg", "lamb", "beef", "salmon"
-];
+  "chicken", "egg", "lamb", ]
 
 const ALL_FALLBACKS = [...VEG_FALLBACKS, ...NON_VEG_FALLBACKS];
 
