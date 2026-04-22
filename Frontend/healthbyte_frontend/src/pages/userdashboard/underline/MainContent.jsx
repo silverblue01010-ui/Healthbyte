@@ -1,4 +1,14 @@
 import React, { useEffect, useState } from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+
+import { Cell } from "recharts";
 /* ─────────────────────────────────────────
    INVENTORY PANEL
 ───────────────────────────────────────── */
@@ -109,27 +119,59 @@ const NewsPanel = () => {
   //News API
   const API_KEY = "d297aa2c2c6b419ca0c58f7d30a481e3";
   const NEWS_IMAGES = [
-  "https://ik.imagekit.io/exsg6lvmx/68117000180-001.png",
-  "https://ik.imagekit.io/exsg6lvmx/depositphotos_61877421-stock-photo-fresh-fruit-juice-healthy-drinks.png",
-  "https://ik.imagekit.io/exsg6lvmx/ee4a546dadcff11638910db302f59411.png",
+  "  https://ik.imagekit.io/exsg6lvmx/IMG_9110-700x1050.png",
+
+"https://ik.imagekit.io/exsg6lvmx/how-to-make-a-granola-bowl.png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(3).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(2).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(4).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(1).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image.png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(2).png",
+
+"https://ik.imagekit.io/exsg6lvmx/3603e8e435a973122f3d63f689c8bbbe.png",
+
+"https://ik.imagekit.io/exsg6lvmx/Organics-Group2.png",
+
+"https://ik.imagekit.io/exsg6lvmx/healthy-roasted-nuts-seeds-granola-handmade-ceramic-bowl-natural-light-192371801.png",
+
+"https://ik.imagekit.io/exsg6lvmx/depositphotos_61877421-stock-photo-fresh-fruit-juice-healthy-drinks.png",
+
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(6).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image.png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(3).png",
+
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(1).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(5).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(4).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image%20(1).png",
+
+"https://ik.imagekit.io/exsg6lvmx/convertio.in_image.png",
+
+"https://ik.imagekit.io/exsg6lvmx/68117000180-001.png",
+
+
+"https://ik.imagekit.io/exsg6lvmx/depositphotos_61877421-stock-photo-fresh-fruit-juice-healthy-drinks.png",
+
   "https://ik.imagekit.io/exsg6lvmx/healthy-roasted-nuts-seeds-granola-handmade-ceramic-bowl-natural-light-192371801.png",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(6).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(2).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(5).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.08%20(3).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(12).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(1).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(4).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.08%20(2).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.08%20(5).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.08%20(4).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.08%20(7).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(8).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.08%20(1).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(7).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(13).jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.08.jpeg",
-  "https://ik.imagekit.io/exsg6lvmx/WhatsApp%20Image%202026-04-21%20at%2015.28.09%20(11).jpeg"
+   "https://ik.imagekit.io/exsg6lvmx/IMG_9110-700x1050.png",
+
+     "https://ik.imagekit.io/exsg6lvmx/3603e8e435a973122f3d63f689c8bbbe.png"
+
+  
 ];
 
   useEffect(() => {
@@ -162,54 +204,61 @@ const NewsPanel = () => {
     fetchNews();
   }, []);
 
-  return (
-    <div>
-      <h2 className="text-2xl font-extrabold text-green-900 mb-5">
-        Health News
-      </h2>
+return (
+  <div>
+    <h2 className="text-2xl font-extrabold text-green-900 mb-5">
+      Health News
+    </h2>
 
-      {loading ? (
-        <p className="text-gray-500">Loading latest health news...</p>
-      ) : news.length === 0 ? (
-        <p className="text-gray-500">No news available</p>
-      ) : (
-        <div className="flex flex-col gap-4">
-          {news.map((n, i) => (
-            <a
-              key={i}
-              href={n.url}
-              target="_blank"
-              rel="noreferrer"
-              className="bg-white rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:translate-x-1 transition-transform"
-            >
-                <img
-    src={n.image}
-    alt="news"
-    className="w-20 h-20 object-cover rounded-lg block"
-  />
-              <span className="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-md whitespace-nowrap mt-0.5 shrink-0">
-                {n.source}
-              </span>
+    {loading ? (
+      <p className="text-gray-500">Loading latest health news...</p>
+    ) : news.length === 0 ? (
+      <p className="text-gray-500">No news available</p>
+    ) : (
+      <div className="flex flex-col gap-6">
+        {news.map((n, i) => (
+          <a
+            key={i}
+            href={n.url}
+            target="_blank"
+            rel="noreferrer"
+            className="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition-all"
+          >
+            {/* Image */}
+            <div className="w-full h-[400px] bg-gray-10 flex justify-center">
+              <img
+                src={n.image || "https://via.placeholder.com/800x400"}
+                alt="news"
+                className="w-auto h-90 object-fit self-center"
+              />
+            </div>
 
-              <div className="flex-1">
-                <h3 className="font-bold text-gray-800 mb-1">
-                  {n.title}
-                </h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
-                  {n.summary}
-                </p>
+            {/* Content */}
+            <div className="p-5 flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <span className="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-md">
+                  {n.source}
+                </span>
+
+                <span className="text-xs text-gray-400">
+                  {n.time}
+                </span>
               </div>
 
-              <span className="text-xs text-gray-400 whitespace-nowrap">
-                {n.time}
-              </span>
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-};
+              <h3 className="font-bold text-gray-800 text-lg">
+                {n.title}
+              </h3>
+
+              <p className="text-sm text-gray-500 leading-relaxed">
+                {n.summary}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+);}
 
 /* ─────────────────────────────────────────
    RECIPE PANEL
@@ -406,48 +455,330 @@ fetchRecipes();
 /* ─────────────────────────────────────────
    PRODUCT COMPARISON PANEL
 ───────────────────────────────────────── */
-const COMPARISON_ROWS = [
-  ["Calories", "149 kcal", "120 kcal", "39 kcal"],
-  ["Protein",  "8g",       "3g",       "1g"     ],
-  ["Fat",      "8g",       "5g",       "2.5g"   ],
-  ["Carbs",    "12g",      "16g",      "3.5g"   ],
-  ["Calcium",  "276mg",    "350mg",    "482mg"  ],
-  ["Sugar",    "12g",      "7g",       "1g"     ],
-];
+// const COMPARISON_ROWS = [
+//   ["Calories", "149 kcal", "120 kcal", "39 kcal"],
+//   ["Protein",  "8g",       "3g",       "1g"     ],
+//   ["Fat",      "8g",       "5g",       "2.5g"   ],
+//   ["Carbs",    "12g",      "16g",      "3.5g"   ],
+//   ["Calcium",  "276mg",    "350mg",    "482mg"  ],
+//   ["Sugar",    "12g",      "7g",       "1g"     ],
+// ];
 
-const ComparisonPanel = () => (
-  <div>
-    <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
-      <h2 className="text-2xl font-extrabold text-green-900">Product Comparison</h2>
-      <button className="bg-linear-to-r from-green-600 to-green-800 text-white text-sm font-bold px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">
-        + Compare Products
-      </button>
+// const ComparisonPanel = () => (
+//   <div>
+//     <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
+//       <h2 className="text-2xl font-extrabold text-green-900">Product Comparison</h2>
+//       <button className="bg-linear-to-r from-green-600 to-green-800 text-white text-sm font-bold px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">
+//         + Compare Products
+//       </button>
+//     </div>
+
+//     <div className="bg-white rounded-2xl shadow-sm overflow-auto">
+//       <table className="w-full text-sm border-collapse">
+//         <thead>
+//           <tr className="bg-green-50">
+//             <th className="text-left px-6 py-4 text-green-800 font-extrabold">Nutrient</th>
+//             <th className="text-left px-6 py-4 text-green-800 font-extrabold">🥛 Whole Milk</th>
+//             <th className="text-left px-6 py-4 text-green-800 font-extrabold">🌾 Oat Milk</th>
+//             <th className="text-left px-6 py-4 text-green-800 font-extrabold">🥜 Almond Milk</th>
+//           </tr>
+//         </thead>
+//         <tbody>
+//           {COMPARISON_ROWS.map(([nutrient, ...vals], i) => (
+//             <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-green-50/40"}>
+//               <td className="px-6 py-3 font-bold text-green-900 border-b border-gray-100">{nutrient}</td>
+//               {vals.map((v, j) => (
+//                 <td key={j} className="px-6 py-3 text-gray-600 border-b border-gray-100">{v}</td>
+//               ))}
+//             </tr>
+//           ))}
+//         </tbody>
+//       </table>
+//     </div>
+//   </div>
+// );
+
+
+const ComparisonPanel = () => {
+  const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+    const storeduser = localStorage.getItem("user");
+    const token = localStorage.getItem("token");
+
+    if (storeduser && token) {
+      const fetchOrders = async () => {
+        try {
+          const res = await fetch("http://localhost:5000/api/orders/my", {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          const data = await res.json();
+          setOrders(data);
+        } catch (err) {
+          console.error(err);
+        }
+      };
+
+      fetchOrders();
+    }
+  }, []);
+
+  const safeOrders = Array.isArray(orders) ? orders : [];
+
+  const allProducts = safeOrders.flatMap(order =>
+    Array.isArray(order.products) ? order.products : []
+  );
+
+  if (allProducts.length === 0) {
+    return <div className="text-center text-gray-500">No products found</div>;
+  }
+
+  return (
+    <div>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
+        <h2 className="text-2xl font-extrabold text-green-900">
+          Product Comparison
+        </h2>
+
+        <button className="bg-gradient-to-r from-green-600 to-green-800 text-white text-sm font-bold px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">
+          Compare Products
+        </button>
+      </div>
+
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+        {allProducts.map((item, i) => (
+          <div
+            key={i}
+            className="bg-white p-4 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100"
+          >
+            {/* Image */}
+            <div className="w-full h-32 flex items-center justify-center bg-gray-50 rounded-xl mb-3">
+              <img
+                src={item.image_url}
+                alt={item.product_name}
+                className="h-28 object-contain"
+              />
+            </div>
+
+            {/* Product Info */}
+            <h3 className="font-bold text-gray-800 text-sm">
+              {item.product_name}
+            </h3>
+
+            <p className="text-xs text-gray-500 mb-2">
+              {item.product_brand}
+            </p>
+
+            {/* Nutrition */}
+            <div className="mt-2">
+              <h4 className="text-xs font-semibold text-green-800 mb-1">
+                Nutrition
+              </h4>
+
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-gray-600 cursor-pointer overflow-visible ">
+                {item.nutrition_values &&
+                  Object.entries(item.nutrition_values).map(([key, val], idx) => (
+                    <div key={idx}   className="bg-white p-4 rounded-2xl shadow-md border border-gray-100 
+             transition-all duration-300 transform 
+             hover:scale-105 hover:shadow-2xl hover:z-20">
+                      <span className="capitalize font-bold">{key}</span>
+                      <span className=" ml-1.5 font-medium text-gray-800">
+                        {val.value}
+                        {val.unit}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+            </div>
+
+            {/* Ingredients */}
+            <div className="mt-3">
+              <h4 className="text-xs font-semibold text-green-800 mb-1">
+                Ingredients
+              </h4>
+
+              <p className="text-xs text-gray-600  font-bold  line-clamp-3">
+                {item.ingredients?.join(", ")}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
+  );
+};
 
-    <div className="bg-white rounded-2xl shadow-sm overflow-auto">
-      <table className="w-full text-sm border-collapse">
-        <thead>
-          <tr className="bg-green-50">
-            <th className="text-left px-6 py-4 text-green-800 font-extrabold">Nutrient</th>
-            <th className="text-left px-6 py-4 text-green-800 font-extrabold">🥛 Whole Milk</th>
-            <th className="text-left px-6 py-4 text-green-800 font-extrabold">🌾 Oat Milk</th>
-            <th className="text-left px-6 py-4 text-green-800 font-extrabold">🥜 Almond Milk</th>
-          </tr>
-        </thead>
-        <tbody>
-          {COMPARISON_ROWS.map(([nutrient, ...vals], i) => (
-            <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-green-50/40"}>
-              <td className="px-6 py-3 font-bold text-green-900 border-b border-gray-100">{nutrient}</td>
-              {vals.map((v, j) => (
-                <td key={j} className="px-6 py-3 text-gray-600 border-b border-gray-100">{v}</td>
-              ))}
-            </tr>
+
+
+
+const Product_Recommendation = () => {
+  const [recommendations, setRecommendations] = useState([]);
+  const [graphData, setGraphData] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetchRecommendations();
+  }, []);
+
+  const fetchRecommendations = async () => {
+    setLoading(true);
+
+    try {
+      const res = await fetch("http://localhost:5000/api/products/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target: "Act II Popcorn Butter" })
+      });
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error("Server Error:", text);
+        return;
+      }
+
+      const data = await res.json();
+
+      // ✅ REMOVE DUPLICATES (IMPORTANT)
+      const unique = [];
+      const seen = new Set();
+
+      for (let item of data.recommendations || []) {
+        if (!seen.has(item.product_name)) {
+          seen.add(item.product_name);
+          unique.push(item);
+        }
+      }
+
+      setRecommendations(unique); // no fake duplication
+      setGraphData(data.similarity_scores || []);
+
+    } catch (err) {
+      console.error(err);
+    }
+
+    setLoading(false);
+  };
+
+  // ✅ FIXED health logic (handles list/object)
+  const getHealthStatus = (item) => {
+    let nutrition = item?.nutrition_values;
+
+    if (Array.isArray(nutrition)) {
+      nutrition = nutrition[0];
+    }
+
+    const cal = nutrition?.energy?.value || 0;
+
+    if (cal < 120) return { label: "Healthy", color: "bg-green-500" };
+    if (cal < 200) return { label: "Moderate", color: "bg-yellow-500" };
+    return { label: "Unhealthy", color: "bg-red-500" };
+  };
+
+
+  const getColor = (index) => {
+  const colors = [
+    "#22c55e", "#3b82f6", "#f59e0b", "#ef4444",
+    "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16"
+  ];
+  return colors[index % colors.length];
+};
+
+
+  return (
+    <div className="relative p-5">
+
+      <h1 className="text-2xl font-bold text-green-900 mb-5">
+        Product Recommendations
+      </h1>
+
+      {loading ? (
+        <p className="text-gray-500">Loading recommendations...</p>
+      ) : (
+        <>
+         {/* 🔥 GRAPH */}
+{graphData.length > 0 && (
+  <div className="bg-white p-4 rounded-xl shadow mb-6">
+    <h2 className="text-lg font-semibold mb-2 text-green-800">
+      Similarity Analysis
+    </h2>
+
+    <ResponsiveContainer width="100%" height={250}>
+      <BarChart data={graphData}>
+        <XAxis dataKey="name" hide />
+        <YAxis />
+        <Tooltip />
+
+        {/* 🔥 Colored Bars */}
+        <Bar dataKey="score">
+          {graphData.map((entry, index) => (
+            <Cell key={`cell-${index}`} fill={getColor(index)} />
           ))}
-        </tbody>
-      </table>
-    </div>
+        </Bar>
+
+      </BarChart>
+    </ResponsiveContainer>
   </div>
-);
+)}
+
+          {/* 🔥 CARDS */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            {recommendations.map((item, i) => {
+              const health = getHealthStatus(item);
+
+              return (
+                <div
+                  key={i}
+                  className="relative bg-white p-4 rounded-xl shadow-md hover:shadow-xl transition transform hover:scale-105"
+                >
+                  {/* Health Badge */}
+                  <div
+                    className={`absolute top-2 right-2 text-white text-xs px-2 py-1 rounded ${health.color}`}
+                  >
+                    {health.label}
+                  </div>
+
+                  {/* Image */}
+                  <div className="h-32 flex items-center justify-center bg-gray-50 rounded-lg mb-3">
+                    <img
+                      src={item.image_url}
+                      alt={item.product_name}
+                      className="h-24 object-contain"
+                    />
+                  </div>
+
+                  {/* Name */}
+                  <h3 className="text-sm font-semibold text-gray-800">
+                    {item.product_name}
+                  </h3>
+
+                  <p className="text-xs text-gray-500 mb-1">
+                    {item.product_brand}
+                  </p>
+
+                  {/* Why */}
+                  <p className="text-[11px] text-green-700 font-medium mb-2">
+                    Based on similarity in ingredients & category
+                  </p>
+
+                  {/* Price */}
+                  <p className="text-green-700 font-bold">
+                    ₹{item.price}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
 
 /* ─────────────────────────────────────────
    MAIN CONTENT (router)
@@ -457,6 +788,7 @@ const PANELS = {
   news:       <NewsPanel />,
   recipe:     <RecipePanel />,
   comparison: <ComparisonPanel />,
+  prodduct_recommendation :<Product_Recommendation/>
 };
 
 const MainContent = ({ activeTab = "inventory", orders = [], productsMap = {} }) => {
@@ -471,6 +803,8 @@ const MainContent = ({ activeTab = "inventory", orders = [], productsMap = {} })
         return <RecipePanel />;
       case "comparison":
         return <ComparisonPanel />;
+      case "prodduct_recommendation":
+        return <Product_Recommendation />;
       default:
         return <InventoryPanel orders={orders} productsMap={productsMap} />;
     }

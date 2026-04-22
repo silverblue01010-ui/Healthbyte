@@ -4,7 +4,8 @@ const NAV_ITEMS = [
   { id: "inventory",   label: "My Inventory",          },
   { id: "news",        label: "Health News",             },
   { id: "recipe",      label: "Recipe Recommendation",   },
-  { id: "comparison",  label: "Product Comparison",     },
+  { id: "comparison",  label: "Product Nutrition  Data",     },
+  { id: "prodduct_recommendation",  label: "Product Recommendation",     },
 ];
 
 const SubNavbar = ({ activeTab, onTabChange }) => {

@@ -90,7 +90,9 @@ export const getMyOrders = async (req, res) => {
               product_brand: "$productDetails.product_brand",
               image_url: "$productDetails.image_url",
               price: "$productDetails.price",
-                  category: "$productDetails.category"
+                  category: "$productDetails.category",
+                   nutrition_values: "$productDetails.nutrition_values",
+  ingredients: "$productDetails.ingredients"
 
             }
           }

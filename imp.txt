@@ -1,0 +1,1 @@
+(venv) C:\Users\user\Desktop\HealthByte project major\ml-service>uvicorn main:app --reload
