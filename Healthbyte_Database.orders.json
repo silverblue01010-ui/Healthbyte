@@ -1,0 +1,41 @@
+[{
+  "_id": {
+    "$oid": "69e73841bbe5dac59a4a3320"
+  },
+  "user_id": "69df9e6546eb603729454a0b",
+  "phone": "9110812349",
+  "products": [
+    {
+      "product_id": "PROD_SUNFEAST_DREAM_CREAM",
+      "name": "Sunfeast Dream Cream",
+      "price": 25,
+      "quantity": 2,
+      "_id": {
+        "$oid": "69e73841bbe5dac59a4a3321"
+      }
+    },
+    {
+      "product_id": "PROD_PARLE_G_GOLD_BISCUITS",
+      "name": "Parle-G Gold Biscuits",
+      "price": 20,
+      "quantity": 1,
+      "_id": {
+        "$oid": "69e73841bbe5dac59a4a3322"
+      }
+    },
+    {
+      "product_id": "1452",
+      "name": "Balaji Masala Peanuts",
+      "price": 20,
+      "quantity": 5,
+      "_id": {
+        "$oid": "69e73841bbe5dac59a4a3323"
+      }
+    }
+  ],
+  "total_amount": 170,
+  "createdAt": {
+    "$date": "2026-04-21T08:41:37.017Z"
+  },
+  "__v": 0
+}]

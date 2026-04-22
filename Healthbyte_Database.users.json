@@ -1,0 +1,68 @@
+[{
+  "_id": {
+    "$oid": "69df9a8469c10fc26e364ae2"
+  },
+  "username": "use@123",
+  "email": "use@gmail.com",
+  "phone": "9110892197",
+  "password": "user123",
+  "role": "user",
+  "createdAt": {
+    "$date": "2026-04-15T14:02:44.880Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-15T14:02:44.880Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69df9b2946eb603729454a09"
+  },
+  "username": "admin@123",
+  "email": "admin@gmail.com",
+  "phone": "9110892187",
+  "password": "user123",
+  "role": "admin",
+  "createdAt": {
+    "$date": "2026-04-15T14:05:29.383Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-15T14:05:29.383Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69df9b4246eb603729454a0a"
+  },
+  "username": "user1@123",
+  "email": "user1@gmail.com",
+  "phone": "91108xxxxx",
+  "password": "user2123",
+  "role": "user",
+  "createdAt": {
+    "$date": "2026-04-15T14:05:54.928Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-15T14:05:54.928Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69df9e6546eb603729454a0b"
+  },
+  "username": "ak",
+  "email": "ak@gmail.com",
+  "phone": "9118092197",
+  "password": "akkumar@123",
+  "role": "user",
+  "createdAt": {
+    "$date": "2026-04-15T14:19:17.602Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-15T14:19:17.602Z"
+  },
+  "__v": 0
+}]
