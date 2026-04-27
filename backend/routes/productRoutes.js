@@ -3,6 +3,7 @@ import express from "express";
 const router=express.Router()
 import Product from "../models/Product.js";
 import axios from "axios";
+import { imageUploadMiddleware } from "../middleware/imagekitservice.js";
 
 
 
@@ -16,7 +17,7 @@ import {
 
 
 
-router.post("/", createProduct);
+router.post("/add",imageUploadMiddleware, createProduct);
 router.get("/", getProducts);
 router.get("/:id", getProductById);
 router.put("/:id", updateProduct);

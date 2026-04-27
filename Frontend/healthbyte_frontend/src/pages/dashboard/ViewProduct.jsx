@@ -1,12 +1,36 @@
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useParams, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 export default function ViewProduct() {
-  const { state } = useLocation();   // 🔥 full product
+  const { state } = useLocation();
   const { id } = useParams();
+  const navigate = useNavigate();
 
   if (!state) {
     return <h1>No product data found for ID: {id}</h1>;
   }
+
+  const handleDelete = async () => {
+    try {
+      const confirmDelete = window.confirm(
+        "Are you sure you want to delete this product?"
+      );
+
+      if (!confirmDelete) return;
+
+      await axios.delete(
+        `http://localhost:5000/api/products/${state.product_id}`
+      );
+
+      alert("Product deleted successfully ✅");
+
+      navigate("/dashboard");
+
+    } catch (err) {
+      console.error(err);
+      alert("Failed to delete product ❌");
+    }
+  };
 
   return (
     <div className="p-6 flex gap-10">
@@ -16,46 +40,51 @@ export default function ViewProduct() {
         <img src={state.image_url} className="w-60" />
 
         <div className="flex gap-4 mt-6">
+
           <button className="bg-green-600 text-white px-5 py-1 rounded-full">
             Edit
           </button>
 
-          <button className="bg-red-500 text-white px-5 py-1 rounded-full">
+          <button
+            onClick={handleDelete}
+            className="bg-red-500 text-white px-5 py-1 rounded-full"
+          >
             Delete
           </button>
+
         </div>
       </div>
 
       {/* RIGHT DETAILS */}
       <div className="flex-1">
 
-        {/* NAME */}
         <h1 className="text-4xl font-bold">{state.product_name}</h1>
 
-        {/* BASIC INFO */}
         <div className="mt-4 space-y-1">
-          <p><span className="text-green-700 font-semibold">Brand :</span> {state.product_brand}</p>
-          <p><span className="text-green-700 font-semibold">Net qty :</span> {state.net_quantity}</p>
-          <p><span className="text-green-700 font-semibold">Barcode :</span> {state.barcode}</p>
-          <p><span className="text-green-700 font-semibold">Product id :</span> {state.product_id}</p>
-          <p><span className="text-green-700 font-semibold">Health score :</span> {state.health_score}</p>
-          <p><span className="text-green-700 font-semibold">product price :</span> <b>₹{state.price}</b> </p>
-         <p>
-  <span className="text-green-700 font-semibold">Image Url :</span>{" "}
-  <a
-    href={"https://ik.imagekit.io/exsg6lvmx" + state.image_url}
-    target="_blank"
-    
-    className="text-blue-600 underline"
-  >
-    {state.image_url}
-  </a>
-</p>
+          <p><b>Brand:</b> {state.product_brand}</p>
+          <p><b>Net qty:</b> {state.net_quantity}</p>
+          <p><b>Barcode:</b> {state.barcode}</p>
+          <p><b>Product id:</b> {state.product_id}</p>
+          <p><b>Health score:</b> {state.health_score}</p>
+          <p><b>Price:</b> ₹{state.price}</p>
+
+          <p>
+            <b>Image URL:</b>{" "}
+            <a
+              href={"https://ik.imagekit.io/exsg6lvmx" + state.image_url}
+              target="_blank"
+              className="text-blue-600 underline"
+            >
+              {state.image_url}
+            </a>
+          </p>
         </div>
 
         {/* INGREDIENTS */}
         <div className="mt-6">
-          <h2 className="text-green-700 font-bold text-lg">Ingredients Used</h2>
+          <h2 className="text-green-700 font-bold text-lg">
+            Ingredients Used
+          </h2>
           <ul className="list-disc ml-6">
             {state.ingredients.map((ing, i) => (
               <li key={i}>{ing}</li>
@@ -65,7 +94,9 @@ export default function ViewProduct() {
 
         {/* NUTRITION */}
         <div className="mt-6">
-          <h2 className="text-green-700 font-bold text-lg">Nutrition Facts</h2>
+          <h2 className="text-green-700 font-bold text-lg">
+            Nutrition Facts
+          </h2>
 
           <table className="mt-2 border border-green-600 text-sm">
             <thead>
@@ -90,10 +121,15 @@ export default function ViewProduct() {
 
         {/* DIETARY INFO */}
         <div className="mt-6">
-          <h2 className="text-green-700 font-bold text-lg">Dietary Info</h2>
+          <h2 className="text-green-700 font-bold text-lg">
+            Dietary Info
+          </h2>
           <div className="flex gap-2 flex-wrap">
             {state.dietary_info.map((d, i) => (
-              <span key={i} className="bg-green-200 px-3 py-1 rounded-full text-sm">
+              <span
+                key={i}
+                className="bg-green-200 px-3 py-1 rounded-full text-sm"
+              >
                 {d}
               </span>
             ))}
