@@ -76,4 +76,45 @@ router.post("/recommend", async (req, res) => {
   }
 });
 
+
+router.post("/recipe-recommend", async (req, res) => {
+  try {
+    console.log("Recipe Request Body:", req.body);
+
+    // ✅ Fetch all products (or user-specific later)
+    const products = await Product.find({});
+    console.log("Products Count:", products.length);
+
+    // ✅ Clean data for ML service
+    const cleanProducts = products.map(p => ({
+      product_name: p.product_name || "",
+      category: p.category || {},
+      ingredients: p.ingredients || []
+    }));
+
+    // ✅ Call FastAPI
+    const response = await axios.post(
+      "http://127.0.0.1:8000/recipe-recommend",
+      {
+        target: req.body.target || "", // optional
+        products: cleanProducts
+      },
+      {
+        timeout:15000
+      }
+    );
+
+    console.log("ML Recipe Response:", response.data);
+
+    res.json(response.data);
+
+  } catch (err) {
+    console.error("FULL ERROR:", err.response?.data || err.message);
+
+    res.status(500).json({
+      error: err.response?.data || err.message || "Recipe API failed"
+    });
+  }
+});
+
 export default router;

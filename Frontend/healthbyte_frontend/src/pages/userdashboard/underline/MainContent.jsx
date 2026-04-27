@@ -260,189 +260,100 @@ return (
   </div>
 );}
 
-/* ─────────────────────────────────────────
-   RECIPE PANEL
-───────────────────────────────────────── */
-// const RECIPES = [
-//   { name: "Banana Oat Smoothie",   time: "5 min",  cal: "280 kcal", tags: ["Breakfast", "Quick"]   },
-//   { name: "Spinach Egg Scramble",  time: "10 min", cal: "320 kcal", tags: ["Protein", "Healthy"]   },
-//   { name: "Almond Milk Porridge",  time: "8 min",  cal: "350 kcal",  tags: ["Fibre", "Filling"]     },
-//   { name: "Green Smoothie Bowl",   time: "7 min",  cal: "210 kcal",  tags: ["Vegan", "Light"]       },
-// ];
-
-// const RecipePanel = () => (
-//   <div>
-//     <div className="flex items-center justify-between mb-5 flex-wrap gap-2">
-//       <h2 className="text-2xl font-extrabold text-green-900">Recipe Recommendations</h2>
-//       <span className="text-sm text-gray-400">Based on your inventory</span>
-//     </div>
-
-//     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-//       {RECIPES.map((r, i) => (
-//         <div
-//           key={i}
-//           className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col gap-3"
-//         >
-//           <span className="text-4xl">{r.icon}</span>
-//           <div>
-//             <h4 className="font-bold text-gray-800 text-sm mb-1">{r.name}</h4>
-//             <div className="flex gap-3 text-xs text-gray-500">
-//               <span> {r.time}</span>
-//               <span> {r.cal}</span>
-//             </div>
-//           </div>
-//           <div className="flex flex-wrap gap-1">
-//             {r.tags.map((t) => (
-//               <span key={t} className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">
-//                 {t}
-//               </span>
-//             ))}
-//           </div>
-//           <button className="mt-auto bg-linear-to-r from-green-500 to-green-700 text-white text-sm font-bold py-2 rounded-lg hover:opacity-90 transition-opacity w-full">
-//             View Recipe
-//           </button>
-//         </div>
-//       ))}
-//     </div>
-//   </div>
-// );
-
-const VEG_FALLBACKS = [
-  "lentils", "potato", "rice", "tomato", "onion",
-  "spinach", "chickpeas", "paneer", "garlic", "ginger","aloo"
-];
-
-const NON_VEG_FALLBACKS = [
-  "chicken", "egg", "lamb", ]
-
-const ALL_FALLBACKS = [...VEG_FALLBACKS, ...NON_VEG_FALLBACKS];
-
-const extractIngredient = (name = "") => {
-  const n = name.toLowerCase();
-  if (n.includes("milk"))    return "milk";
-  if (n.includes("egg"))     return "egg";
-  if (n.includes("rice"))    return "rice";
-  if (n.includes("wheat"))   return "wheat";
-  if (n.includes("dal"))     return "lentils";
-  if (n.includes("chicken")) return "chicken";
-  if (n.includes("bread"))   return "bread";
-  if (n.includes("butter"))  return "butter";
-  if (n.includes("potato"))  return "potato";
-  if (n.includes("tomato"))  return "tomato";
-  if (n.includes("onion"))   return "onion";
-  return null;
-};
 
 
 const RecipePanel = ({ orders = [] }) => {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [usedIngredient, setUsedIngredient] = useState(null); // ✦ track what was used
-  const [isFallback, setIsFallback] = useState(false);  // ✦ was fallback used?
 
   useEffect(() => {
-  const fetchRecipes = async () => {
+   const fetchRecipes = async () => {
   try {
-    // Step 1 — flatten all products from all orders
     const allProducts = orders.flatMap(order =>
       Array.isArray(order.products) ? order.products : []
     );
 
-    // Step 2 — extract ingredients from ALL products
-    const ingredients = allProducts
-      .map(item => extractIngredient(item.product_name))
-      .filter(Boolean);
+    // ✅ Create controller
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000); // ⏱️ 10 sec timeout
 
-    // Step 3 — pick ingredient or fall back to random from pool
-    let ingredient;
-    let fallback = false;
-
-    if (ingredients.length > 0) {
-      ingredient = ingredients[Math.floor(Math.random() * ingredients.length)];
-    } else {
-      ingredient = ALL_FALLBACKS[Math.floor(Math.random() * ALL_FALLBACKS.length)];
-      fallback = true;
-    }
-
-    setUsedIngredient(ingredient);
-    setIsFallback(fallback);
-
-    // Step 4 — fetch by ingredient
-    const ingredientRes = await fetch(
-      `https://www.themealdb.com/api/json/v1/1/filter.php?i=${ingredient}`
-    );
-    const ingredientData = await ingredientRes.json();
-    const ingredientMeals = ingredientData.meals ?? [];
-
-    // Step 5 — fetch full details for each meal (max 10, runs in parallel)
-    const detailPromises = ingredientMeals.slice(0, 10).map(meal =>
-      fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${meal.idMeal}`)
-        .then(r => r.json())
-        .then(d => d.meals?.[0])
+    const res = await fetch(
+      "http://localhost:5000/api/products/recipe-recommend",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          target: "",
+          products: allProducts
+        }),
+        signal: controller.signal   // ✅ IMPORTANT
+      }
     );
 
-    const detailedMeals = await Promise.all(detailPromises);
+    clearTimeout(timeoutId); // ✅ clear timeout if success
 
-    // Step 6 — keep only Indian meals
-    const indianMeals = detailedMeals.filter(m => m?.strArea === "Indian");
-
-    // Step 7 — if no Indian + ingredient overlap, fall back to all Indian meals
-    if (indianMeals.length === 0) {
-      const fallbackRes = await fetch(
-        `https://www.themealdb.com/api/json/v1/1/filter.php?a=Indian`
-      );
-      const fallbackData = await fallbackRes.json();
-      setRecipes(fallbackData.meals ?? []);
-    } else {
-      setRecipes(indianMeals);
+    if (!res.ok) {
+      const text = await res.text();
+      console.error("Server Error:", text);
+      return;
     }
+
+    const data = await res.json();
+
+    console.log("🔥 Recipes:", data);
+
+    setRecipes(data.recipes || []);
 
   } catch (err) {
-    console.error("Recipe API Error:", err);
+    if (err.name === "AbortError") {
+      console.error("⏱️ Request timed out");
+    } else {
+      console.error("Recipe API Error:", err);
+    }
   } finally {
     setLoading(false);
   }
 };
+    if (orders.length > 0) {
+      fetchRecipes();
+    }
+  }, [orders]);
 
-fetchRecipes();
-}, [orders]);
   return (
-    <div>
-      <h2 className="text-2xl font-extrabold text-green-900 mb-1">
-        Smart Recipes
+    <div className="p-4">
+      <h2 className="text-2xl font-extrabold text-green-900 mb-3">
+        Healthy Instant YouTube Recipes
       </h2>
-
-      {/* ✦ subtitle changes based on whether fallback was used */}
-      {!loading && (
-        <p className="text-sm text-gray-500 mb-5">
-          {isFallback
-            ? "Based on your inventory, here are some popular recipes"
-            : `Recipes using ${usedIngredient} from your cart`}
-        </p>
-      )}
 
       {loading ? (
         <p>Loading recipes...</p>
       ) : recipes.length === 0 ? (
-        <p>No recipes found — try adding more grocery items</p>
+        <p>No recipes found</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4">
-          {recipes.map((r) => (
-            <div key={r.idMeal} className="bg-white p-4 rounded-xl shadow">
-              <img
-                src={r.strMealThumb}
-                alt={r.strMeal}
-                className="w-full h-32 object-cover rounded"
-              />
-              <h3 className="font-bold mt-2">{r.strMeal}</h3>
-              <a
-                href={`https://www.youtube.com/results?search_query=${r.strMeal}`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm text-blue-600 mt-2 inline-block"
-              >
-                Watch Recipe
-              </a>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          {recipes.map((r, i) => (
+            <div
+              key={i}
+              onClick={() => window.open(r.url, "_blank")}
+              className="cursor-pointer bg-white rounded-2xl shadow-md hover:shadow-xl transition transform hover:scale-105 p-3"
+            >
+              <div className="h-32 bg-gray-100 rounded-lg overflow-hidden mb-3">
+                <img
+                  src={r.thumbnail}
+                  alt={r.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <h3 className="text-sm font-semibold text-gray-800 line-clamp-2">
+                {r.title}
+              </h3>
+
+              <p className="text-xs text-green-700 mt-1">
+                ▶ Watch Recipe
+              </p>
             </div>
           ))}
         </div>
@@ -800,7 +711,7 @@ const MainContent = ({ activeTab = "inventory", orders = [], productsMap = {} })
       case "news":
         return <NewsPanel />;
       case "recipe":
-        return <RecipePanel />;
+        return <RecipePanel orders={orders}/>;
       case "comparison":
         return <ComparisonPanel />;
       case "prodduct_recommendation":
