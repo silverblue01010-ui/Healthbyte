@@ -1,12 +1,12 @@
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = "your_secret_key";
 
-// 🔐 User Auth
+
+//  User Au
 export const verifyUser = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
-  console.log("AUTH HEADER:", authHeader); // 🔍 DEBUG
+  console.log("AUTH HEADER:", authHeader); //  DEBUG
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return res.status(401).json({ msg: "No token" });
@@ -17,7 +17,7 @@ export const verifyUser = (req, res, next) => {
   try {
     const decoded = jwt.verify(token,  process.env.JWT_SECRET);
 
-    console.log("DECODED:", decoded); // 🔍 DEBUG
+    console.log("DECODED:", decoded); //  DEBUG
 
     req.user = decoded;
     next();
@@ -26,7 +26,7 @@ export const verifyUser = (req, res, next) => {
     res.status(401).json({ msg: "Invalid token" });
   }
 };
-// 🔥 Admin Auth
+//  Admin Auth
 export const verifyAdmin = (req, res, next) => {
   const token = req.headers.authorization;
 

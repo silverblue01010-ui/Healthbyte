@@ -82,18 +82,18 @@ router.post("/recipe-recommend", async (req, res) => {
   try {
     console.log("Recipe Request Body:", req.body);
 
-    // ✅ Fetch all products (or user-specific later)
+    //  Fetch all products (or user-specific later)
     const products = await Product.find({});
     console.log("Products Count:", products.length);
 
-    // ✅ Clean data for ML service
+    //  Clean data for ML service
     const cleanProducts = products.map(p => ({
       product_name: p.product_name || "",
       category: p.category || {},
       ingredients: p.ingredients || []
     }));
 
-    // ✅ Call FastAPI
+    //  Call FastAPI
     const response = await axios.post(
       "http://127.0.0.1:8000/recipe-recommend",
       {

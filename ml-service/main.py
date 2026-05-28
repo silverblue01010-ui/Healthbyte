@@ -14,8 +14,7 @@ app = FastAPI()
 YOUTUBE_API_KEY = "AIzaSyDDvZt8MoLu63BUyjo5P8ZnnVmQB-RRysg"
 
 
-# ================================
-# 📦 REQUEST MODEL
+# REQUEST MODEL
 # ================================
 class RecommendRequest(BaseModel):
     target: str
@@ -24,11 +23,10 @@ class RecommendRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Hybrid ML + Recipe Engine Running 🚀"}
+    return {"message": "Hybrid ML + Recipe Engine Running"}
 
 
-# ================================
-# 🎥 YOUTUBE FETCH (FAST)
+# YOUTUBE FETCH (FAST)
 # ================================
 def get_youtube_recipes(query: str, limit=6):
     url = "https://www.googleapis.com/youtube/v3/search"
@@ -62,8 +60,8 @@ def get_youtube_recipes(query: str, limit=6):
         return []
 
 
-# ================================
-# 🧠 CLEAN TEXT
+
+#  CLEAN TEXT
 # ================================
 def simplify(text):
     text = text.lower()
@@ -88,8 +86,8 @@ def simplify(text):
     return re.sub(r'\s+', ' ', text).strip()
 
 
-# ================================
-# 🥗 EXTRACT STAPLES (FROM SCHEMA)
+
+#  EXTRACT STAPLES (FROM SCHEMA)
 # ================================
 def extract_staples(products):
     staples = []
@@ -97,7 +95,7 @@ def extract_staples(products):
     for p in products:
         cat = p.get("category", {})
 
-        # ✅ ONLY STAPLES FROM YOUR SCHEMA
+        #  ONLY STAPLES FROM YOUR SCHEMA
         if isinstance(cat, dict) and cat.get("type") == "staples":
             name = simplify(p.get("product_name", ""))
             if name:
@@ -116,8 +114,7 @@ def extract_staples(products):
     return top
 
 
-# ================================
-# 🔥 PERSONALIZED RECIPES (ML)
+# PERSONALIZED RECIPES (ML)
 # ================================
 def get_personalized_recipes(staples):
     if not staples:
@@ -134,8 +131,7 @@ def get_personalized_recipes(staples):
     return results
 
 
-# ================================
-# 🔥 TRENDING RECIPES (API)
+#  TRENDING RECIPES (API)
 # ================================
 def get_trending_recipes():
     queries = [
@@ -153,8 +149,8 @@ def get_trending_recipes():
     return results
 
 
-# ================================
-# 🍽️ RECIPE ENGINE ROUTE
+
+#  RECIPE ENGINE ROUTE
 # ================================
 @app.post("/recipe-recommend")
 def recipe_recommend(data: RecommendRequest):
@@ -186,8 +182,7 @@ def recipe_recommend(data: RecommendRequest):
     }
 
 
-# ================================
-# 🧠 PRODUCT ML ENGINE
+#  PRODUCT ML ENGINE
 # ================================
 def build_text(p):
     return (
@@ -214,7 +209,7 @@ def recommend_products(products, target_name):
         None
     )
 
-    # ✅ fallback if no target
+    #  fallback if no target
     if target_index is None:
         return products[:20], []
 
@@ -243,8 +238,7 @@ def recommend_products(products, target_name):
     return recommendations, graph_data
 
 
-# ================================
-# 🛒 PRODUCT RECOMMEND ROUTE
+#  PRODUCT RECOMMEND ROUTE
 # ================================
 @app.post("/recommend")
 def recommend(data: RecommendRequest):
@@ -255,3 +249,5 @@ def recommend(data: RecommendRequest):
         "recommendations": recs,
         "similarity_scores": graph
     }
+
+

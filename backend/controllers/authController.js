@@ -20,7 +20,7 @@ export const register = async (req, res) => {
       email,
       phone,
       password,
-      role, // ⚠️ plain for now
+      role, //  plain for now
     });
 
     await user.save();
